@@ -273,6 +273,7 @@ class YoutubeSettings(BaseModel):
     videoType: YoutubeVideoType = Field(default=YoutubeVideoType.VIDEO)
     videoDescription: str = ""
     videoPrivacyStatus: YoutubePrivacyStatus = Field(default=YoutubePrivacyStatus.PUBLIC)
+    selfDeclaredMadeForKids: Optional[bool] = None
     videoThumbnailImageObject: Optional[str] = None
     videoThumbnailGroupUuid: Optional[str] = None
 

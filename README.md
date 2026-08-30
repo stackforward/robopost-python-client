@@ -225,12 +225,17 @@ payload_reels = PublicAPIScheduledPostCreateHTTPPayload(
         videoTitle="My Awesome New Short",
         videoType=YoutubeVideoType.SHORT,
         videoDescription="A detailed description for my YouTube Short.",
-        videoPrivacyStatus=YoutubePrivacyStatus.PUBLIC
+        videoPrivacyStatus=YoutubePrivacyStatus.PUBLIC,
+        selfDeclaredMadeForKids=False
     ),
 )
 scheduled_reels = client.create_scheduled_posts(payload_reels)
 print("Scheduled Instagram Reel and YouTube Short:", scheduled_reels)
 ```
+
+Set `selfDeclaredMadeForKids` to `False` or `True` to override the YouTube
+channel-level audience setting for that video. Leave it unset to preserve the
+channel-level setting.
 
 ---
 
