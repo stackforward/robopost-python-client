@@ -64,6 +64,12 @@ class InstagramPostType(str, Enum):
     STORIES = "STORIES"
 
 
+class InstagramTrialGraduationStrategy(str, Enum):
+    """How an Instagram trial reel (shown to non-followers first) is later shared with followers."""
+    MANUAL = "MANUAL"                  # the creator shares it from the Instagram app
+    SS_PERFORMANCE = "SS_PERFORMANCE"  # Instagram shares it automatically if it performs well
+
+
 class WordpressPostType(str, Enum):
     POST = "POST"
     PAGE = "PAGE"
@@ -250,6 +256,9 @@ class FacebookSettings(BaseModel):
 
 class InstagramSettings(BaseModel):
     postType: InstagramPostType = Field(default=InstagramPostType.POST)
+    locationId: str = ""
+    # Only with postType REELS and exactly one video; None publishes a normal reel.
+    trialGraduationStrategy: Optional[InstagramTrialGraduationStrategy] = None
 
 
 class PinterestSettings(BaseModel):
